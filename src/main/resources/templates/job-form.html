@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[[${jobPost.id != null ? '编辑岗位' : '添加岗位'}]] - IT岗位求职记录系统</title>
+    <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>IT岗位求职记录系统</h1>
+            <div class="student-info" th:text="${studentInfo}">
+                班级：2305-1 学号：20234307 姓名：张勇恒
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <h2>[[${jobPost.id != null ? '编辑岗位信息' : '添加岗位信息'}]]</h2>
+            <form th:action="@{${jobPost.id != null ? '/jobs/update/'+jobPost.id : '/jobs'}}" method="post" th:object="${jobPost}">
+                <input type="hidden" th:if="${jobPost.id != null}" th:value="${jobPost.id}" name="id">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="companyName">企业名称 *</label>
+                        <input type="text" id="companyName" th:field="*{companyName}" required placeholder="请输入企业名称">
+                    </div>
+                    <div class="form-group">
+                        <label for="jobTitle">岗位名称 *</label>
+                        <input type="text" id="jobTitle" th:field="*{jobTitle}" required placeholder="请输入岗位名称">
+                    </div>
+                    <div class="form-group">
+                        <label for="salaryRange">薪资范围</label>
+                        <input type="text" id="salaryRange" th:field="*{salaryRange}" placeholder="如：15k-25k">
+                    </div>
+                    <div class="form-group">
+                        <label for="location">工作地点</label>
+                        <input type="text" id="location" th:field="*{location}" placeholder="请输入工作地点">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="jobRequirements">岗位要求</label>
+                    <textarea id="jobRequirements" th:field="*{jobRequirements}" placeholder="请输入岗位具体要求..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="description">详细说明</label>
+                    <textarea id="description" th:field="*{description}" placeholder="请输入岗位详细说明..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="notes">备注信息</label>
+                    <textarea id="notes" th:field="*{notes}" placeholder="请输入备注信息..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="applicationStatus">求职状态 *</label>
+                    <select id="applicationStatus" th:field="*{applicationStatus}" required>
+                        <option value="">请选择求职状态</option>
+                        <option th:each="status : ${statuses}" 
+                                th:value="${status}" 
+                                th:text="${status}">
+                        </option>
+                    </select>
+                </div>
+                <div class="btn-group">
+                    <button type="submit" class="btn btn-primary">[[${jobPost.id != null ? '保存修改' : '添加岗位'}]]</button>
+                    <a href="/jobs" class="btn btn-secondary">返回列表</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/script.js"></script>
+</body>
+</html>
